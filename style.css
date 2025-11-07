@@ -1,0 +1,298 @@
+/* 1. Basic Reset and Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Light, calming background */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Start content near the top */
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px; /* Space from the top */
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    text-align: center;
+    color: #4a90e2; /* A nice blue for the title */
+    margin-bottom: 30px;
+}
+
+/* 2. Input Section Styling */
+.input-section {
+    display: flex;
+    gap: 10px; /* Space between input fields */
+    margin-bottom: 30px;
+}
+
+#task-input, #due-date-input {
+    flex-grow: 1; /* Allows the input fields to fill space */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#add-task-button {
+    background-color: #50e3c2; /* A vibrant green/cyan */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#add-task-button:hover {
+    background-color: #43c1a2;
+}
+
+/* 3. Task List Styling */
+.task-list-section h2 {
+    color: #666;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+#task-list {
+    list-style: none; /* Remove default bullet points */
+    padding: 0;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between; /* Spread items out */
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-left: 5px solid #4a90e2; /* Highlight with blue border */
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+
+.task:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.task-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    flex-grow: 1;
+}
+
+.task-due {
+    color: #777;
+    font-size: 0.9em;
+    margin: 0 15px;
+}
+
+/* Styling for the Delete button */
+.delete-btn {
+    background-color: #ff6b6b; /* Red for deletion */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #e55a5a;
+}
+
+/* Style for tasks that are close to being due (JS will add this class) */
+.task.urgent {
+    border-left: 5px solid #e74c3c; /* Change highlight color to red */
+    background-color: #fff0f0; /* Light red background */
+}
+
+/* Style for tasks that are completed (JS will add this class) */
+.task.completed .task-title,
+.task.completed .task-due {
+    text-decoration: line-through; /* Strikethrough completed tasks */
+    color: #aaa;
+}
+/* 1. Basic Reset and Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Light, calming background */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 10px; /* Reduced padding for mobile screens */
+    box-sizing: border-box; /* Includes padding in the element's total width and height */
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 20px; /* Reduced padding */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Take up full width of the mobile screen */
+    max-width: 600px; /* Still maintains a max width for desktop viewing */
+}
+
+h1 {
+    text-align: center;
+    color: #4a90e2; 
+    margin-bottom: 20px;
+    font-size: 1.8em; /* Adjusted size for mobile */
+}
+
+/* 2. Input Section Styling (Crucial for Mobile Stacking) */
+.input-section {
+    display: flex;
+    flex-direction: column; /* Stack inputs vertically on mobile */
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+
+#task-input, #due-date-input {
+    width: 100%; /* Full width for better tapping */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Make the date/time picker visually appealing on mobile */
+#due-date-input[type="datetime-local"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #fff;
+}
+
+#add-task-button {
+    background-color: #50e3c2; 
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+    flex-grow: 1; /* Ensure the button also takes full width */
+}
+
+#add-task-button:hover {
+    background-color: #43c1a2;
+}
+
+/* 3. Task List Styling */
+.task-list-section h2 {
+    color: #666;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+#task-list {
+    list-style: none; 
+    padding: 0;
+}
+
+.task {
+    display: flex;
+    flex-direction: column; /* Stack task elements vertically on mobile */
+    justify-content: space-between; 
+    align-items: flex-start; /* Align text to the left */
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-left: 5px solid #4a90e2; 
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+
+.task:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.task-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px; /* Space between title and due date */
+}
+
+.task-due {
+    color: #777;
+    font-size: 0.9em;
+    margin-bottom: 10px; /* Space between due date and button */
+}
+
+/* Styling for the Delete button on mobile */
+.delete-btn {
+    background-color: #ff6b6b; 
+    color: white;
+    border: none;
+    padding: 10px 15px; /* Bigger tap area for mobile */
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    width: 100%; /* Button takes full task width for easy tapping */
+    transition: background-color 0.2s;
+}
+
+/* Responsive adjustment: Switch to side-by-side display on larger screens (desktops) */
+@media (min-width: 600px) {
+    .input-section {
+        flex-direction: row; /* Go back to horizontal layout */
+    }
+    
+    #add-task-button {
+        flex-grow: 0; /* Let button size itself naturally */
+        width: auto;
+    }
+
+    .task {
+        flex-direction: row; /* Go back to horizontal layout */
+        align-items: center;
+    }
+
+    .task-title {
+        margin-bottom: 0;
+    }
+    
+    .task-due {
+        margin: 0 15px;
+        margin-bottom: 0;
+    }
+
+    .delete-btn {
+        width: auto;
+    }
+}
+
+/* Reminder and Completion Styles */
+.task.urgent {
+    border-left: 5px solid #e74c3c; 
+    background-color: #fff0f0; 
+}
+
+.task.completed .task-title,
+.task.completed .task-due {
+    text-decoration: line-through; 
+    color: #aaa;
+}

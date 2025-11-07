@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Reminder Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="main.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1><span role="img" aria-label="Clipboard">📋</span> My Task Reminder</h1>
+
+        <div class="input-section">
+            <input type="text" id="task-input" placeholder="Enter a new task...">
+            <input type="datetime-local" id="due-date-input">
+            <button id="add-task-button">Add Task</button>
+        </div>
+
+        <div class="task-list-section">
+            <h2>Pending Tasks</h2>
+            <ul id="task-list">
+                </ul>
+        </div>
+    </div>
+
+</body>
+</html>
